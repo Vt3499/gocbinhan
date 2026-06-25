@@ -1,0 +1,21 @@
+Tôi là một người xuất gia đang tự xây dựng website chia sẻ góc nhìn tỉnh thức cho giới trẻ. Hãy viết cho tôi toàn bộ mã nguồn của một file `index.html` hoàn chỉnh (bao gồm cả HTML và CSS nằm trong thẻ <style>) tuân thủ nghiêm ngặt 4 nguyên tắc cốt lõi về tối ưu hóa Multimedia trên web sau đây:
+
+1. HIỂU ĐÚNG BẢN CHẤT ĐỊNH DẠNG FILE:
+- Đối với phần Logo/Icon: Sử dụng cấu trúc định dạng ảnh Vector (SVG hoặc mã SVG trực tiếp) để đảm bảo độ sắc nét tuyệt đối trên mọi màn hình.
+- Đối với ảnh minh họa bài viết: Sử dụng định dạng chuẩn web hiện đại là WebP để tối ưu dung lượng (hãy dùng một link ảnh mẫu .webp từ Unsplash hoặc link công cộng).
+
+2. LÀM CHỦ CÁC THẺ HTML ĐA PHƯƠNG TIỆN:
+- Với thẻ <img>: Phải khai báo đầy đủ thuộc tính `alt` mô tả nội dung ảnh (đảm bảo tính tiếp cận cho người khiếm thị) và thuộc tính `width`, `height` cố định ban đầu để trình duyệt giữ chỗ, tránh hiện tượng giật khung hình (Layout Shift) khi tải trang.
+- Với các thẻ <audio>, <video> và <iframe>: Thiết lập cấu trúc đường dẫn rõ ràng. Thẻ audio và video cần có thuộc tính `controls`. Riêng video YouTube (iframe) cần được nhúng chuẩn xác.
+
+3. KIỂM SOÁT KHÔNG GIAN VÀ DUNG LƯỢNG:
+- Trong phần ghi chú code (Comment), hãy hướng dẫn tôi cách phân biệt giữa Kích thước hiển thị (Resolution) và Độ nặng file (File Size), kèm lời nhắc nhở tôi phải nén ảnh xuống dưới 200KB trước khi tải lên GitHub thay vì bê nguyên ảnh gốc Megabyte.
+
+4. TƯ DUY LAYOUT VỚI THẺ CHỨA (CONTAINER) & RESPONSIVE:
+- Tuyệt đối không để các thẻ img, audio, video, iframe đứng độc lập. Hãy bao bọc mỗi thành phần đa phương tiện này vào trong một thẻ vùng chứa riêng (ví dụ: <div class="media-container">).
+- Trong phần CSS, áp dụng "câu thần chú" `max-width: 100%` và `height: auto` cho hình ảnh, và thiết lập tỉ lệ khung hình responsive (Aspect Ratio) cho video/iframe để chúng luôn co giãn ngoan ngoãn, hoàn hảo trên cả điện thoại và máy tính.
+
+PHONG CÁCH GIAO DIỆN:
+Thiết kế theo phong cách "Thiền" tối giản (Zen Minimalism). Tông màu chủ đạo là trắng kem nhạt (#FDFBF7), chữ xám tro đậm (#2C3E50), khoảng trống thoáng đãng, các góc bo mềm mại tạo cảm giác bình an.
+
+Nội dung trang web sẽ là một bài viết ngắn có tiêu đề: "Nuôi dưỡng sự tĩnh lặng trong thời đại số", trong đó chèn lần lượt các container chứa: Ảnh minh họa (.webp), file nghe dẫn thiền (.mp3) và một video bài giảng nhúng từ YouTube. Hãy chú thích tiếng Việt rõ ràng ở các dòng code chứa liên kết để tôi dễ dàng tự thay thế sau này.
