@@ -1,21 +1,368 @@
-Tôi là một người xuất gia đang tự xây dựng website chia sẻ góc nhìn tỉnh thức cho giới trẻ. Hãy viết cho tôi toàn bộ mã nguồn của một file `index.html` hoàn chỉnh (bao gồm cả HTML và CSS nằm trong thẻ <style>) tuân thủ nghiêm ngặt 4 nguyên tắc cốt lõi về tối ưu hóa Multimedia trên web sau đây:
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuôi dưỡng sự tĩnh lặng trong thời đại số</title>
 
-1. HIỂU ĐÚNG BẢN CHẤT ĐỊNH DẠNG FILE:
-- Đối với phần Logo/Icon: Sử dụng cấu trúc định dạng ảnh Vector (SVG hoặc mã SVG trực tiếp) để đảm bảo độ sắc nét tuyệt đối trên mọi màn hình.
-- Đối với ảnh minh họa bài viết: Sử dụng định dạng chuẩn web hiện đại là WebP để tối ưu dung lượng (hãy dùng một link ảnh mẫu .webp từ Unsplash hoặc link công cộng).
+    <style>
+        :root{
+            --bg-color:#FDFBF7;
+            --text-color:#2C3E50;
+            --card-color:#FFFFFF;
+            --border-color:#E8E2D8;
+            --shadow:0 4px 18px rgba(0,0,0,0.05);
+        }
 
-2. LÀM CHỦ CÁC THẺ HTML ĐA PHƯƠNG TIỆN:
-- Với thẻ <img>: Phải khai báo đầy đủ thuộc tính `alt` mô tả nội dung ảnh (đảm bảo tính tiếp cận cho người khiếm thị) và thuộc tính `width`, `height` cố định ban đầu để trình duyệt giữ chỗ, tránh hiện tượng giật khung hình (Layout Shift) khi tải trang.
-- Với các thẻ <audio>, <video> và <iframe>: Thiết lập cấu trúc đường dẫn rõ ràng. Thẻ audio và video cần có thuộc tính `controls`. Riêng video YouTube (iframe) cần được nhúng chuẩn xác.
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
 
-3. KIỂM SOÁT KHÔNG GIAN VÀ DUNG LƯỢNG:
-- Trong phần ghi chú code (Comment), hãy hướng dẫn tôi cách phân biệt giữa Kích thước hiển thị (Resolution) và Độ nặng file (File Size), kèm lời nhắc nhở tôi phải nén ảnh xuống dưới 200KB trước khi tải lên GitHub thay vì bê nguyên ảnh gốc Megabyte.
+        body{
+            background:var(--bg-color);
+            color:var(--text-color);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height:1.8;
+        }
 
-4. TƯ DUY LAYOUT VỚI THẺ CHỨA (CONTAINER) & RESPONSIVE:
-- Tuyệt đối không để các thẻ img, audio, video, iframe đứng độc lập. Hãy bao bọc mỗi thành phần đa phương tiện này vào trong một thẻ vùng chứa riêng (ví dụ: <div class="media-container">).
-- Trong phần CSS, áp dụng "câu thần chú" `max-width: 100%` và `height: auto` cho hình ảnh, và thiết lập tỉ lệ khung hình responsive (Aspect Ratio) cho video/iframe để chúng luôn co giãn ngoan ngoãn, hoàn hảo trên cả điện thoại và máy tính.
+        .container{
+            max-width:900px;
+            margin:0 auto;
+            padding:40px 20px;
+        }
 
-PHONG CÁCH GIAO DIỆN:
-Thiết kế theo phong cách "Thiền" tối giản (Zen Minimalism). Tông màu chủ đạo là trắng kem nhạt (#FDFBF7), chữ xám tro đậm (#2C3E50), khoảng trống thoáng đãng, các góc bo mềm mại tạo cảm giác bình an.
+        header{
+            text-align:center;
+            margin-bottom:50px;
+        }
 
-Nội dung trang web sẽ là một bài viết ngắn có tiêu đề: "Nuôi dưỡng sự tĩnh lặng trong thời đại số", trong đó chèn lần lượt các container chứa: Ảnh minh họa (.webp), file nghe dẫn thiền (.mp3) và một video bài giảng nhúng từ YouTube. Hãy chú thích tiếng Việt rõ ràng ở các dòng code chứa liên kết để tôi dễ dàng tự thay thế sau này.
+        .logo{
+            width:90px;
+            margin:0 auto 20px;
+        }
+
+        h1{
+            font-size:2rem;
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        .subtitle{
+            color:#5F6B76;
+        }
+
+        article{
+            background:var(--card-color);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:var(--shadow);
+        }
+
+        p{
+            margin-bottom:20px;
+        }
+
+        /* ==================================================
+           CONTAINER CHỨA ĐA PHƯƠNG TIỆN
+        ================================================== */
+        .media-container{
+            margin:35px 0;
+            padding:20px;
+            border:1px solid var(--border-color);
+            border-radius:16px;
+            background:#fff;
+        }
+
+        .media-title{
+            margin-bottom:15px;
+            font-weight:600;
+        }
+
+        /*
+        =====================================================
+        "CÂU THẦN CHÚ" RESPONSIVE CHO HÌNH ẢNH
+        =====================================================
+        */
+        img{
+            max-width:100%;
+            height:auto;
+            display:block;
+            border-radius:12px;
+        }
+
+        audio{
+            width:100%;
+        }
+
+        video{
+            width:100%;
+            max-width:100%;
+            height:auto;
+            border-radius:12px;
+        }
+
+        /*
+        =====================================================
+        RESPONSIVE YOUTUBE IFRAME (ASPECT RATIO)
+        =====================================================
+        */
+        .video-wrapper{
+            position:relative;
+            width:100%;
+            aspect-ratio:16/9;
+            overflow:hidden;
+            border-radius:12px;
+        }
+
+        .video-wrapper iframe{
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            border:none;
+        }
+
+        footer{
+            text-align:center;
+            margin-top:50px;
+            color:#6B7280;
+            font-size:0.9rem;
+        }
+
+        @media (max-width:768px){
+
+            h1{
+                font-size:1.6rem;
+            }
+
+            article{
+                padding:22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+
+        <!-- ==================================================
+             LOGO DẠNG VECTOR SVG
+             SVG luôn sắc nét trên mọi màn hình Retina/4K
+        =================================================== -->
+
+        <div class="logo">
+
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Mindful Hub Logo">
+
+                <circle cx="60" cy="60" r="54"
+                        fill="#FDFBF7"
+                        stroke="#2C3E50"
+                        stroke-width="3"/>
+
+                <path d="M60 88
+                         C35 70, 30 45, 60 28
+                         C90 45, 85 70, 60 88Z"
+                      fill="#2C3E50"/>
+
+                <circle cx="60" cy="55" r="8"
+                        fill="#FDFBF7"/>
+
+            </svg>
+
+        </div>
+
+        <h1>Nuôi dưỡng sự tĩnh lặng trong thời đại số</h1>
+
+        <p class="subtitle">
+            Một khoảng dừng nhỏ giữa dòng chảy không ngừng của thông tin.
+        </p>
+
+    </header>
+
+    <article>
+
+        <p>
+            Trong thời đại số, chúng ta tiếp xúc với hàng nghìn thông tin mỗi ngày.
+            Những thông báo liên tục, mạng xã hội và áp lực kết nối có thể khiến tâm trí
+            trở nên mệt mỏi. Tĩnh lặng không phải là trốn chạy khỏi thế giới,
+            mà là khả năng quay về với chính mình giữa những biến động.
+        </p>
+
+        <!-- ==================================================
+             ẢNH WEBP
+             THAY LINK BÊN DƯỚI BẰNG ẢNH WEBP CỦA BẠN
+        =================================================== -->
+
+        <div class="media-container">
+
+            <div class="media-title">
+                🌿 Ảnh minh họa
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fm=webp&q=80&w=1200"
+                alt="Khung cảnh thiên nhiên yên bình với mặt hồ tĩnh lặng và núi xa"
+                width="1200"
+                height="800">
+
+        </div>
+
+        <p>
+            Chỉ cần vài phút mỗi ngày để thở sâu và quan sát những gì đang diễn ra
+            trong thân tâm, chúng ta đã có thể tạo ra một khoảng không gian rộng mở
+            hơn cho sự hiểu biết và bình an.
+        </p>
+
+        <!-- ==================================================
+             AUDIO MP3
+             THAY LINK FILE MP3 CỦA BẠN TẠI THẺ SOURCE
+        =================================================== -->
+
+        <div class="media-container">
+
+            <div class="media-title">
+                🎧 Bài dẫn thiền ngắn
+            </div>
+
+            <audio controls>
+
+                <source
+                    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+                    type="audio/mpeg">
+
+                Trình duyệt của bạn không hỗ trợ phát âm thanh.
+
+            </audio>
+
+        </div>
+
+        <p>
+            Lắng nghe một bài hướng dẫn thiền ngắn có thể giúp chúng ta quay về với
+            hơi thở, thư giãn cơ thể và nhận diện rõ hơn những cảm xúc đang hiện diện.
+        </p>
+
+        <!-- ==================================================
+             VIDEO MP4
+             THAY LINK VIDEO MP4 CỦA BẠN TẠI THẺ SOURCE
+        =================================================== -->
+
+        <div class="media-container">
+
+            <div class="media-title">
+                🎬 Video thực tập
+            </div>
+
+            <video controls>
+
+                <source
+                    src="https://www.w3schools.com/html/mov_bbb.mp4"
+                    type="video/mp4">
+
+                Trình duyệt của bạn không hỗ trợ video HTML5.
+
+            </video>
+
+        </div>
+
+        <!-- ==================================================
+             IFRAME YOUTUBE
+             THAY ID VIDEO BÊN DƯỚI BẰNG VIDEO CỦA BẠN
+             Ví dụ:
+             https://www.youtube.com/watch?v=VIDEO_ID
+        =================================================== -->
+
+        <div class="media-container">
+
+            <div class="media-title">
+                📺 Bài giảng trên YouTube
+            </div>
+
+            <div class="video-wrapper">
+
+                <iframe
+                    src="https://www.youtube.com/embed/inpok4MKVLM"
+                    title="Bài giảng chánh niệm"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+        </div>
+
+        <p>
+            Dù công nghệ phát triển đến đâu, sự bình an vẫn bắt đầu từ khả năng nhận biết
+            những gì đang xảy ra trong hiện tại. Khi biết dừng lại, chúng ta có cơ hội
+            tiếp xúc sâu sắc hơn với chính mình và với cuộc sống.
+        </p>
+
+    </article>
+
+    <footer>
+        MindfulHub.com • Góc nhìn tỉnh thức cho giới trẻ
+    </footer>
+
+</div>
+
+<!--
+======================================================================
+
+GHI CHÚ QUAN TRỌNG VỀ TỐI ƯU MULTIMEDIA
+
+1. PHÂN BIỆT RESOLUTION VÀ FILE SIZE
+
+Resolution (Kích thước hiển thị):
+- Ví dụ: 1200 x 800 px
+- Quyết định độ lớn và độ sắc nét khi hiển thị.
+
+File Size (Độ nặng tệp):
+- Ví dụ: 80 KB, 150 KB, 2 MB...
+- Quyết định tốc độ tải trang.
+
+Ảnh có cùng Resolution vẫn có thể có File Size rất khác nhau.
+
+======================================================================
+
+2. NGUYÊN TẮC KHI ĐĂNG ẢNH LÊN WEBSITE
+
+KHÔNG:
+- Upload ảnh gốc từ điện thoại hoặc máy ảnh.
+- Ảnh thường nặng 3MB - 15MB.
+
+NÊN:
+- Chuyển sang WebP.
+- Nén xuống dưới 200KB nếu có thể.
+- Giữ chất lượng đủ đẹp để xem trên web.
+
+======================================================================
+
+3. VÌ SAO PHẢI KHAI BÁO WIDTH VÀ HEIGHT CHO IMG?
+
+Ví dụ:
+
+<img width="1200" height="800">
+
+Trình duyệt sẽ:
+- Biết trước tỷ lệ ảnh.
+- Giữ sẵn khoảng trống.
+- Tránh hiện tượng Layout Shift (giật bố cục).
+
+======================================================================
+
+4. VÌ SAO SVG PHÙ HỢP CHO LOGO?
+
+SVG là Vector:
+- Không bị vỡ hình.
+- Rất nhẹ.
+- Co giãn vô hạn.
+- Lý tưởng cho logo và icon.
+
+======================================================================
+
+-->
+</body>
+</html>
